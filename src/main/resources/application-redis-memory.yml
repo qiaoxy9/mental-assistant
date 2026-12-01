@@ -1,0 +1,5 @@
+spring:
+  data:
+    redis:
+      connect-timeout: 1s
+      timeout: 1s

@@ -1,0 +1,34 @@
+server:
+  address: 127.0.0.1
+  forward-headers-strategy: none
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+management:
+  server:
+    address: 127.0.0.1
+    port: ${MANAGEMENT_PORT:9091}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: OFF
+    reactor.netty.http.client: WARN
+spring:
+  ai:
+    model:
+      chat: ollama
+app:
+  ollama-classifier-model: ${OLLAMA_CLASSIFIER_MODEL:psy-qwen}
+  public-origin: ${APP_PUBLIC_ORIGIN}
+  accounts-file: ${APP_ACCOUNTS_FILE:}
+  rate:
+    global: ${APP_RATE_GLOBAL:600}
+    login: ${APP_RATE_LOGIN:8}
+    chat: ${APP_RATE_CHAT:30}
+    account-streams: ${APP_ACCOUNT_STREAMS:2}
+    global-streams: ${APP_GLOBAL_STREAMS:32}

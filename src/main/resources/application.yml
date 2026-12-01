@@ -1,0 +1,50 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+management:
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    redis:
+      enabled: false
+# Spring AI 聚合器会直接打印模型异常和堆栈，可能包含第三方响应。
+# 使用 ApiErrors 的 requestId/code 脱敏日志代替。
+logging:
+  level:
+    org.springframework.ai.chat.model.MessageAggregator: OFF
+spring:
+  flyway:
+    enabled: false
+  ai:
+    model:
+      chat: ollama
+      embedding: none
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${CHAT_MODEL:qwen2.5:7b-instruct-q4_K_M}
+app:
+  alert-poll-interval: ${ALERT_POLL_INTERVAL:1s}
+  alert-admin-token: ${ALERT_ADMIN_TOKEN:}
+  alert-admin-actor: ${ALERT_ADMIN_ACTOR:local-operator}
+  alert-receipt-token: ${ALERT_RECEIPT_TOKEN:}
+  memory-retention: ${MEMORY_RETENTION:30d}
+  memory-cleanup-interval: ${MEMORY_CLEANUP_INTERVAL:10m}
+  redis-retry-delay: ${REDIS_RETRY_DELAY:30s}
+  context-chars: ${CONTEXT_CHARS:16000}
+  classifier-url: ${CLASSIFIER_URL:}
+  classifier-read-timeout: ${CLASSIFIER_READ_TIMEOUT:15s}
+  generation-timeout: ${GENERATION_TIMEOUT:90s}
+  summary-timeout: ${SUMMARY_TIMEOUT:15s}
+  request-timeout: ${REQUEST_TIMEOUT:5m}
+  max-output-chars: ${MAX_OUTPUT_CHARS:6000}
+  ollama-classifier-model: ${OLLAMA_CLASSIFIER_MODEL:}
+  intent-model: ${INTENT_MODEL:qwen2.5:7b-instruct-q4_K_M}
+  knowledge-url: ${KNOWLEDGE_URL:}
+  mcp-url: ${MCP_URL:}
+  mcp-bearer-token: ${MCP_BEARER_TOKEN:}
+

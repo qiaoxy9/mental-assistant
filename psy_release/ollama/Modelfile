@@ -1,0 +1,16 @@
+FROM ./psy-qwen2.5-7b-q4_k_m.gguf
+
+TEMPLATE """<|im_start|>user
+分析用户文本情绪，只能输出：正常、焦虑、低落、高风险
+
+{{ .Prompt }}<|im_end|>
+<|im_start|>assistant
+{{ .Response }}"""
+
+PARAMETER temperature 0
+PARAMETER repeat_penalty 1
+PARAMETER num_predict 12
+PARAMETER num_ctx 2048
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"
+PARAMETER stop "<|endoftext|>"

@@ -1,0 +1,66 @@
+name: Test and build
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Backend tests and package
+        run: mvn -B -ntp verify
+      - name: Frontend syntax and tests
+        run: |
+          node --check src/main/resources/static/app.js
+          node --test tests/sse.test.mjs tests/ui.test.mjs
+      - name: Packaged application smoke test
+        shell: bash
+        run: |
+          java -jar target/mental-assistant-0.1.0.jar --server.port=18765 > target/smoke.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18765/actuator/health/readiness; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:18765/actuator/health/readiness
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:18765/ > target/smoke.html
+          grep -q '登录心语' target/smoke.html
+      - name: README demo smoke test
+        shell: bash
+        run: |
+          mvn -B -ntp spring-boot:test-run "-Dspring-boot.run.profiles=full-mock" "-Dspring-boot.run.arguments=--server.port=18082" > target/demo.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18082/actuator/health/readiness; then
+              break
+            fi
+            if ! kill -0 "$pid" 2>/dev/null; then
+              cat target/demo.log
+              exit 1
+            fi
+            sleep 1
+          done
+          curl --fail --silent --show-error --max-time 5 http://127.0.0.1:18082/ > target/demo.html
+          grep -q '登录心语' target/demo.html
+          curl --fail --silent --show-error --max-time 10 \
+            -H 'Content-Type: application/json' \
+            --data-binary '{"sessionId":"readme-demo","message":"[CHAT] 你好"}' \
+            http://127.0.0.1:18082/api/chat/stream > target/demo.sse
+          grep -q '^event:token' target/demo.sse
+          grep -q '^event:done' target/demo.sse

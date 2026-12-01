@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心语 · 心理支持助手</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<section id="login-panel" class="login-panel" hidden>
+ <h1>登录心语</h1>
+ <p id="auth-status-error" role="status" hidden>暂时无法连接登录服务，请刷新重试。</p>
+ <form id="login-form">
+  <label for="phone">手机号</label>
+  <input id="phone" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+  <button id="get-code" type="button" class="secondary">获取验证码</button>
+  <label for="code">验证码</label>
+  <input id="code" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+  <button type="submit">登录</button>
+  <p id="login-notice" role="status">验证码显示在服务端日志中。</p>
+ </form>
+ <form id="password-form" hidden>
+  <label for="username">账号</label>
+  <input id="username" autocomplete="username" maxlength="64" required>
+  <label for="password">密码</label>
+  <input id="password" type="password" autocomplete="current-password" maxlength="72" required>
+  <button type="submit">登录</button>
+  <button id="register-account" type="button" class="secondary" hidden>注册账号</button>
+  <p id="password-notice" role="status"></p>
+ </form>
+</section>
+<main id="chat-app" class="app" hidden>
+<aside><div class="brand"><span class="mark">心</span><strong>心语</strong></div><p class="tagline">给此刻的自己，<br>一点表达的空间。</p><button id="new-session" class="secondary">开始新会话</button><div class="aside-note"><strong>关于这里</strong><p>你可以分享感受，也可以从一件小事说起。这里提供心理支持，不替代专业诊疗。</p><p>如有即时危险，请联系当地急救服务或可信任的人。</p></div><small id="account-label"></small><button id="logout" class="secondary" hidden>退出登录</button></aside>
+<section class="conversation"><header><div><h1>慢慢说，我在听</h1><p>不必整理好情绪再开口。</p></div><span id="status" role="status">准备就绪</span></header>
+<details id="account-memory" hidden>
+ <summary>长期记忆</summary>
+ <label for="memory-note">保存希望下次咨询记住的偏好。留空后保存即可清除。</label>
+ <textarea id="memory-note" maxlength="1000"></textarea>
+ <button id="save-memory" type="button" disabled>保存记忆</button>
+ <p id="memory-notice" role="status"></p>
+</details>
+<div id="messages" class="messages" role="log" aria-label="对话记录" aria-live="polite"><div id="welcome" class="welcome"><div class="calico-welcome" role="img" aria-label="三花猫伙伴安静地坐着陪你"></div><h2>今天，你感觉怎么样？</h2><p>从一个念头、一段经历，或此刻的心情开始。</p><div class="suggestions"><button data-prompt="最近工作压力很大，想找人聊聊">最近有些压力</button><button data-prompt="我想说说今天发生的一件事">聊聊今天的事</button></div></div></div>
+<div class="composer-area"><div id="notice" role="status"></div><form id="composer"><label class="sr-only" for="message">你的消息</label><textarea id="message" rows="2" maxlength="4000" placeholder="写下你想说的话……"></textarea><div class="toolbar"><span>Enter 发送 · Shift + Enter 换行</span><div><button type="button" id="stop" class="secondary" hidden>停止回复</button><button id="send" type="submit">发送</button></div></div></form><div class="footer"><button id="clear" class="text-button">结束并清除会话</button><span id="request-id"></span></div><p class="privacy">刷新页面会开始新会话。旧记录由服务端按保留策略清理。如需立即清除当前会话，请在刷新前点击“结束并清除会话”。</p></div>
+</section></main></body></html>

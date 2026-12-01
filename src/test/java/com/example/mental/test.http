@@ -1,0 +1,9 @@
+### 测试聊天
+POST http://localhost:8080/api/chat/stream
+Content-Type: application/json
+Accept: text/event-stream
+
+{
+  "sessionId": "demo",
+  "message": "最近学习压力有点大"
+}

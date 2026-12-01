@@ -1,0 +1,2 @@
+{"id":"fiction-exact","query":"蓝色纸船放在哪里？","expected_sources":["fiction.txt"]}
+{"id":"fiction-negative","query":"如何维修汽车发动机？","expected_sources":[]}

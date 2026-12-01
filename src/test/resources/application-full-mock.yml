@@ -1,0 +1,14 @@
+# 全模拟模式：禁止连接真实模型，所有外部 HTTP 端口指向本机模拟器。
+server:
+  address: 127.0.0.1
+spring:
+  ai:
+    model:
+      chat: none
+app:
+  require-login: false
+  classifier-url: ""
+  ollama-classifier-model: ""
+  intent-model: ""
+  knowledge-url: http://127.0.0.1:${server.port}/mock
+  mcp-url: http://127.0.0.1:${server.port}/mock/mcp
