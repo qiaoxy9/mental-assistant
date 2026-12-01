@@ -131,6 +131,6 @@ node --test tests/sse.test.mjs tests/ui.test.mjs
 python -m unittest discover -s tests -p test_mcp_alert_mail.py
 ```
 
-默认 Maven 测试无需数据库。连接专用测试数据库后，设置 `RUN_STORAGE_INTEGRATION=true` 或 `RUN_ALERT_INTEGRATION=true` 单独启用对应集成测试。真实邮箱送达需单独验收。浏览器覆盖范围见 [验收记录](docs/P0-ACCEPTANCE.md)，后续任务见 [TODO](TODO.md)。
+默认 Maven 测试无需数据库。连接专用测试数据库后，设置 `RUN_STORAGE_INTEGRATION=true` 或 `RUN_ALERT_INTEGRATION=true` 单独启用对应集成测试。真实邮箱送达需单独验收。浏览器覆盖范围见 [验收记录](docs/P0-ACCEPTANCE.md)。
 
 本项目用于心理支持工程演示。代码采用 [MIT 许可证](LICENSE)。
